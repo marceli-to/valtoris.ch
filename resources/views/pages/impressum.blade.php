@@ -3,7 +3,7 @@
 	$team = config('valtoris.team');
 @endphp
 
-<x-legal-page eyebrow="Impressum" title="Impressum" description="Impressum von valtoris gmbh, Schlossweg 2, 7026 Maladers: Kontakt, Handelsregister, Haftungsausschluss und Urheberrechte.">
+<x-legal-page eyebrow="Impressum" title="Impressum" description="Impressum von valtoris gmbh, Schlossweg 2, 7026 Maladers: Handelsregister, Haftungsausschluss und Urheberrechte.">
 	<x-legal-section title="Verantwortlich für den Inhalt">
 		<p>
 			{{ $company['name'] }}<br>
@@ -13,14 +13,6 @@
 			<a href="mailto:{{ $company['email'] }}">{{ $company['email'] }}</a>
 		</p>
 		<p>Vertreten durch {{ collect($team)->pluck('name')->join(', ', ' und ') }}.</p>
-	</x-legal-section>
-
-	<x-legal-section title="Kontakt">
-		<p>
-			@foreach ($team as $person)
-				{{ $person['name'] }}: <a href="tel:{{ str_replace(' ', '', $person['phone']) }}">{{ $person['phone'] }}</a>@if (! $loop->last)<br>@endif
-			@endforeach
-		</p>
 	</x-legal-section>
 
 	<x-legal-section title="Handelsregister">
