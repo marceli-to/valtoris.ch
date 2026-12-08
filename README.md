@@ -23,8 +23,10 @@ Locally, mail goes to the log (`MAIL_MAILER=log`) and Turnstile uses Cloudflare'
 
 ```sh
 npm run build     # if you changed the design; commit public/build
-./deploy.sh
+./deploy.sh       # production: valtorisch@hercules.metanet.ch (Plesk)
 ```
+
+Staging: `DEPLOY_HOST=stozch@stoz.ch DEPLOY_PATH=/home/stozch/www/valtoris.ch DEPLOY_PHP=php ./deploy.sh`.
 
 `deploy.sh` runs the tests, exports the committed code, installs production dependencies, syncs it to the server over SSH and runs the migrations. The server's `.env`, `public/.htaccess`, `storage/` and `database/database.sqlite` are left alone. On the server, `.env` needs `APP_ENV=production` (staging: `APP_ENV=staging`, so search engines stay out), `APP_URL=https://valtoris.ch`, the SMTP settings (`MAIL_*`), `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` and, if not info@valtoris.ch, `VALTORIS_CONTACT_RECIPIENT`.
 

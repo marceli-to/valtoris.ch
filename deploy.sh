@@ -9,9 +9,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# TODO: fill in once the server details are known.
-HOST=${DEPLOY_HOST:-}
-DEST=${DEPLOY_PATH:-}
+# Production (Metanet, Plesk; document root valtoris.ch/public). Staging: set DEPLOY_HOST / DEPLOY_PATH.
+HOST=${DEPLOY_HOST:-valtorisch@hercules.metanet.ch}
+DEST=${DEPLOY_PATH:-/home/httpd/vhosts/valtoris.ch/valtoris.ch}
+# PHP binary on the server. Plesk's default `php` over SSH is 7.4; the app needs 8.3+; use the version the site runs on in Plesk (8.5). Staging: DEPLOY_PHP=php.
+REMOTE_PHP=${DEPLOY_PHP:-/opt/plesk/php/8.5/bin/php}
 
 if [[ -z $HOST || -z $DEST ]]; then
 	echo "Set HOST and DEST in deploy.sh (or DEPLOY_HOST / DEPLOY_PATH) first."
@@ -48,6 +50,7 @@ rsync -az --delete \
 	--filter 'protect /storage/**' \
 	--filter 'protect /bootstrap/cache/*.php' \
 	--filter 'protect /database/database.sqlite' \
+	--filter 'protect /public/.well-known/' \
 	"$STAGE/" "$HOST:$DEST/"
 
 if [[ -n $HOSTER_LINES ]]; then
@@ -57,6 +60,6 @@ if [[ -n $HOSTER_LINES ]]; then
 fi
 
 echo "Migrating and refreshing caches…"
-ssh "$HOST" "cd '$DEST' && touch database/database.sqlite && php artisan migrate --force >/dev/null && php artisan optimize:clear >/dev/null && php artisan optimize >/dev/null"
+ssh "$HOST" "cd '$DEST' && touch database/database.sqlite && $REMOTE_PHP artisan migrate --force >/dev/null && $REMOTE_PHP artisan optimize:clear >/dev/null && $REMOTE_PHP artisan optimize >/dev/null"
 
 echo "Deployed $(git rev-parse --short HEAD) to $HOST:$DEST"
