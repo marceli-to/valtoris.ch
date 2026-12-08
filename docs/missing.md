@@ -20,10 +20,10 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 
 ## Deployment
 
-- [ ] **Deploy to staging** (24.11. changes: CTA wording, «Visitenkarte | Beraterprofil», profile PDFs; 25.11.: Impressum with UID, corrected PDFs) and tell Dennis: `DEPLOY_HOST=stozch@stoz.ch DEPLOY_PATH=/home/stozch/www/valtoris.ch DEPLOY_PHP=php ./deploy.sh` from your own terminal.
+- [ ] **Deploy to staging** (24.11. changes: CTA wording, «Visitenkarte | Beraterprofil», profile PDFs; 25.11.: Impressum with UID, corrected PDFs) and tell Dennis: `DEPLOY_HOST=stozch@stoz.ch DEPLOY_PATH=/home/stozch/www/valtoris.ch DEPLOY_PHP=php DEPLOY_PORT=22 ./deploy.sh` from your own terminal.
 - [ ] **Staging (valtoris.stoz.ch)**: SMTP in the server `.env` (mails only go to `storage/logs/laravel.log` now); `valtoris.stoz.ch` in the Turnstile widget's hostnames; one test message through the form.
 
-- [x] **Server details** for `deploy.sh`: `valtorisch@hercules.metanet.ch:/home/httpd/vhosts/valtoris.ch/valtoris.ch` (Metanet, Plesk), document root `valtoris.ch/public`; now the script's default.
+- [x] **Server details** for `deploy.sh`: `valtorisch@80.74.156.66` (port 2121), `/home/httpd/vhosts/valtoris.ch/valtoris.ch` (Metanet, Plesk), document root `valtoris.ch/public`; now the script's default.
 - [ ] **Server check before the first deploy**: nothing in the folder that `rsync --delete` shouldn't remove. (Checked: `rsync` installed; SSH `php` is 7.4, so `deploy.sh` uses `/opt/plesk/php/8.5/bin/php`, the version the site runs on in Plesk.)
 - [ ] **Server `.env`**: `APP_ENV=production` (staging: `APP_ENV=staging`, which keeps robots.txt closed and adds `noindex`), `APP_URL=https://valtoris.ch`, `APP_KEY`, SMTP (`MAIL_*`), `MAIL_FROM_ADDRESS`, `VALTORIS_CONTACT_RECIPIENT` if not info@valtoris.ch.
 - [ ] **Own `APP_KEY` on production**: the server `.env` (set up 2026-12-08, `APP_DEBUG=false`, `LOG_LEVEL=error`) still has the local key. After the first deploy, on the server: `/opt/plesk/php/8.5/bin/php artisan key:generate --force && /opt/plesk/php/8.5/bin/php artisan optimize`.

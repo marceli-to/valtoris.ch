@@ -9,8 +9,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# Production (Metanet, Plesk; document root valtoris.ch/public). Staging: set DEPLOY_HOST / DEPLOY_PATH.
-HOST=${DEPLOY_HOST:-valtorisch@hercules.metanet.ch}
+# Production (Metanet, Plesk; document root valtoris.ch/public; SSH on port 2121). Staging: set DEPLOY_HOST / DEPLOY_PATH / DEPLOY_PORT=22.
+HOST=${DEPLOY_HOST:-valtorisch@80.74.156.66}
+PORT=${DEPLOY_PORT:-2121}
 DEST=${DEPLOY_PATH:-/home/httpd/vhosts/valtoris.ch/valtoris.ch}
 # PHP binary on the server. Plesk's default `php` over SSH is 7.4; the app needs 8.3+; use the version the site runs on in Plesk (8.5). Staging: DEPLOY_PHP=php.
 REMOTE_PHP=${DEPLOY_PHP:-/opt/plesk/php/8.5/bin/php}
@@ -41,10 +42,10 @@ git archive HEAD | tar -x -C "$STAGE"
 composer install --working-dir="$STAGE" --no-interaction --no-progress --no-dev --optimize-autoloader --quiet
 
 # Hostpoint picks the PHP version with a `Use php-fpm …` line at the top of .htaccess; save it before the upload replaces the file.
-HOSTER_LINES=$(ssh "$HOST" "[ -f '$DEST/public/.htaccess' ] && sed -n '/^#@__HCP_END__@#/q;/^Use /p' '$DEST/public/.htaccess'" || true)
+HOSTER_LINES=$(ssh -p "$PORT" "$HOST" "[ -f '$DEST/public/.htaccess' ] && sed -n '/^#@__HCP_END__@#/q;/^Use /p' '$DEST/public/.htaccess'" || true)
 
 echo "Uploading…"
-rsync -az --delete \
+rsync -az --delete -e "ssh -p $PORT" \
 	--exclude '/.github' --exclude '/node_modules' --exclude '/tests' --exclude '/artwork' --exclude '/scripts' \
 	--exclude '/.env' --exclude '/public/hot' --exclude '/deploy.sh' \
 	--filter 'protect /storage/**' \
@@ -56,10 +57,10 @@ rsync -az --delete \
 if [[ -n $HOSTER_LINES ]]; then
 	echo "Restoring the host's .htaccess lines…"
 	printf '%s\n#@__HCP_END__@#\n# Anything after the comment above is left alone\n\n' "$HOSTER_LINES" \
-		| ssh "$HOST" "cd '$DEST/public' && cat - .htaccess > .htaccess.new && mv .htaccess.new .htaccess"
+		| ssh -p "$PORT" "$HOST" "cd '$DEST/public' && cat - .htaccess > .htaccess.new && mv .htaccess.new .htaccess"
 fi
 
 echo "Migrating and refreshing caches…"
-ssh "$HOST" "cd '$DEST' && touch database/database.sqlite && $REMOTE_PHP artisan migrate --force >/dev/null && $REMOTE_PHP artisan optimize:clear >/dev/null && $REMOTE_PHP artisan optimize >/dev/null"
+ssh -p "$PORT" "$HOST" "cd '$DEST' && touch database/database.sqlite && $REMOTE_PHP artisan migrate --force >/dev/null && $REMOTE_PHP artisan optimize:clear >/dev/null && $REMOTE_PHP artisan optimize >/dev/null"
 
 echo "Deployed $(git rev-parse --short HEAD) to $HOST:$DEST"
