@@ -13,8 +13,8 @@ cd "$(dirname "$0")"
 HOST=${DEPLOY_HOST:-valtorisch@80.74.156.66}
 PORT=${DEPLOY_PORT:-2121}
 DEST=${DEPLOY_PATH:-/home/httpd/vhosts/valtoris.ch/valtoris.ch}
-# PHP binary on the server. Plesk's default `php` over SSH is 7.4 and the chrooted SSH has no 8.5 CLI, so artisan runs with 8.3 (the site itself runs on 8.5). Staging: DEPLOY_PHP=php.
-REMOTE_PHP=${DEPLOY_PHP:-/opt/plesk/php/8.3/bin/php}
+# PHP binary on the server. Default `php` over SSH is 7.4 and the chrooted SSH has no plain Plesk 8.5 CLI; tuxcare-php-8.5 matches the site's 8.5. Staging: DEPLOY_PHP=php.
+REMOTE_PHP=${DEPLOY_PHP:-/opt/plesk/php/tuxcare-php-8.5/bin/php}
 
 if [[ -z $HOST || -z $DEST ]]; then
 	echo "Set HOST and DEST in deploy.sh (or DEPLOY_HOST / DEPLOY_PATH) first."
