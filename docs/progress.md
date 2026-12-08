@@ -2,6 +2,15 @@
 
 What has been done, newest first. What's still open is in `docs/missing.md`.
 
+## 2026-12-08
+
+### Live on valtoris.ch (Metanet, Plesk)
+
+- `deploy.sh` defaults to production: `valtorisch@80.74.156.66`, SSH port 2121, `/home/httpd/vhosts/valtoris.ch/valtoris.ch` (document root `valtoris.ch/public`). Staging needs `DEPLOY_HOST`, `DEPLOY_PATH`, `DEPLOY_PHP=php`, `DEPLOY_PORT=22`.
+- SSH is chrooted (Plesk offers no unrestricted shell): plain `php` is 7.4 and the Plesk 8.4/8.5 CLIs are missing, so artisan runs with `/opt/plesk/php/tuxcare-php-8.5/bin/php` (`DEPLOY_PHP`), the same version as the site. It's also first in the SSH user's `PATH` (`~/.bashrc`).
+- rsync keeps `public/.well-known` (Let's Encrypt).
+- Server `.env` for production, own `APP_KEY`; Let's Encrypt certificate; nameservers moved to Metanet. Checked on the new server: pages, sitemap, robots.txt open, canonical and OG tags, http → https.
+
 ## 2026-11-25
 
 ### Impressum and profile PDFs (Dennis's mail of 25.11.)
