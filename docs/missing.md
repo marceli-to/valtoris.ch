@@ -24,6 +24,6 @@ What's still needed before go-live. Tick it off here and note it in `docs/progre
 - [ ] **Staging (valtoris.stoz.ch)**: SMTP in the server `.env` (mails only go to `storage/logs/laravel.log` now); `valtoris.stoz.ch` in the Turnstile widget's hostnames; one test message through the form.
 
 - [x] **Live on production since 2026-12-08** (Metanet, Plesk): `./deploy.sh` → `valtorisch@80.74.156.66` port 2121, `/home/httpd/vhosts/valtoris.ch/valtoris.ch`, document root `valtoris.ch/public`, site on PHP 8.5. Server `.env` with `APP_ENV=production`, `APP_DEBUG=false`, `LOG_LEVEL=error`, own `APP_KEY`, Turnstile keys. Let's Encrypt certificate (valtoris.ch + *.valtoris.ch, until 8.3.2027), http → https. Nameservers moved to Metanet the same morning.
-- [ ] **SMTP in the production `.env`** (`MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`): it's still `log`, so form messages are stored but not mailed.
-- [ ] **www → valtoris.ch**: `https://www.valtoris.ch` answers 200 instead of redirecting (the canonical tag points to valtoris.ch). Plesk → Hosting-Einstellungen → «Bevorzugte Domain»: valtoris.ch.
+- [x] **Mail on production**: Office 365 domain, so `MAIL_MAILER=sendmail` (Plesk: mail service «Für eingehende E-Mails deaktiviert», so info@valtoris.ch still goes to Office 365 via MX). SPF extended with `ip4:80.74.156.66`. Test message arrived 2026-12-08.
+- [x] **www → valtoris.ch**: 301 in `public/.htaccess` (any `www.` host, straight to https, `/.well-known` excepted).
 - [ ] **Go-live check**: one message through the form arrives at info@valtoris.ch (after SMTP); share preview shows the OG image. Checked 2026-12-08: home, Impressum, Datenschutz, sitemap, favicon, open robots.txt, canonical and OG tags.
