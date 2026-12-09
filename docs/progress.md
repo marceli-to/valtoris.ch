@@ -8,7 +8,7 @@ What has been done, newest first. What's still open is in `docs/missing.md`.
 
 - Thank-you note after the form: «Vielen Dank, Vorname Nachname.» (`ContactMessageResource` returns `name` instead of `first_name`).
 - Tab title: «valtoris – HR. IT. Consulting.»
-- Form mails didn't arrive: the server runs CloudLinux CageFS, `/usr/sbin/sendmail` is a proxyexec wrapper that doesn't work with Laravel's default `-bs`. Server `.env` now has `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`; test mail arrived (in spam).
+- Form mails didn't arrive: the server runs CloudLinux CageFS, `/usr/sbin/sendmail` is a proxyexec wrapper that doesn't work with Laravel's default `-bs`. Server `.env` now has `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`; test mail arrived, but in spam: Metanet sends from `80.74.156.154` (hercules2), which wasn't in SPF. SPF record now `v=spf1 include:spf.protection.outlook.com ip4:80.74.156.66 ip4:80.74.156.154 -all`.
 
 ## 2026-12-08
 
