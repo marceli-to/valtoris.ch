@@ -2,6 +2,14 @@
 
 What has been done, newest first. What's still open is in `docs/missing.md`.
 
+## 2026-12-09
+
+### Corrections from valtoris (Dennis's mail of 9.12.)
+
+- Thank-you note after the form: «Vielen Dank, Vorname Nachname.» (`ContactMessageResource` returns `name` instead of `first_name`).
+- Tab title: «valtoris – HR. IT. Consulting.»
+- Form mails didn't arrive: the server runs CloudLinux CageFS, `/usr/sbin/sendmail` is a proxyexec wrapper that doesn't work with Laravel's default `-bs`. Server `.env` now has `MAIL_SENDMAIL_PATH="/usr/sbin/sendmail -t -i"`; test mail arrived (in spam).
+
 ## 2026-12-08
 
 ### Live on valtoris.ch (Metanet, Plesk)
