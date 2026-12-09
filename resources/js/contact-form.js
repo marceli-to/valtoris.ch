@@ -22,7 +22,7 @@ function loadTurnstile() {
 export default () => ({
 	sending: false,
 	sent: false,
-	firstName: '',
+	name: '',
 	errors: {},
 	failed: false,
 
@@ -69,7 +69,7 @@ export default () => ({
 				throw new Error(`HTTP ${response.status}`);
 			}
 
-			this.firstName = (await response.json()).data?.first_name ?? '';
+			this.name = (await response.json()).data?.name ?? '';
 			this.sent = true;
 			this.$nextTick(() => this.$refs.thanks?.focus());
 		} catch {

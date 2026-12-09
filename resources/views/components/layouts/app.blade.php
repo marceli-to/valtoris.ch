@@ -1,5 +1,5 @@
 @props([
-	'title' => 'valtoris – HR, IT & Consulting',
+	'title' => 'valtoris – HR. IT. Consulting.',
 	'description' => 'valtoris verbindet HR und IT, Mensch und Organisation: Beratung zu SAP HCM, HR-Cloud-Systemen, Payroll und Zeitwirtschaft sowie Begleitung im Wandel – mit Schwerpunkt Gesundheitswesen. Aus Maladers, Graubünden.',
 ])
 

@@ -55,7 +55,7 @@
 		</form>
 
 		<div x-show="sent" x-cloak x-ref="thanks" tabindex="-1" role="status" class="flex flex-col gap-16 focus:outline-none">
-			<p class="text-2xl font-medium">Vielen Dank<span x-show="firstName" x-text="', ' + firstName"></span>.</p>
+			<p class="text-2xl font-medium">Vielen Dank<span x-show="name" x-text="', ' + name"></span>.</p>
 			<p class="text-body text-white/85">Ihre Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich bei Ihnen.</p>
 		</div>
 	@endif

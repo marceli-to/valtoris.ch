@@ -40,7 +40,7 @@ class ContactFormTest extends TestCase
 
 		$this->postJson('/kontakt', $this->input())
 			->assertCreated()
-			->assertJsonPath('data.first_name', 'Anna')
+			->assertJsonPath('data.name', 'Anna Muster')
 			->assertJsonMissingPath('data.email');
 
 		$message = ContactMessage::sole();
