@@ -6,8 +6,8 @@
 <div x-data="contactForm" data-reveal class="reveal lg:pt-8">
 	@if (session('contact_sent'))
 		<div role="status" class="flex flex-col gap-16">
-			<p class="text-2xl font-medium">Vielen Dank für Ihre Nachricht.</p>
-			<p class="text-body text-white/85">Wir melden uns so bald wie möglich bei Ihnen.</p>
+			<p class="text-2xl font-medium">Vielen Dank.</p>
+			<p class="text-body text-white/85">Die Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich.</p>
 		</div>
 	@else
 		<form
@@ -56,7 +56,7 @@
 
 		<div x-show="sent" x-cloak x-ref="thanks" tabindex="-1" role="status" class="flex flex-col gap-16 focus:outline-none">
 			<p class="text-2xl font-medium">Vielen Dank<span x-show="name" x-text="', ' + name"></span>.</p>
-			<p class="text-body text-white/85">Ihre Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich bei Ihnen.</p>
+			<p class="text-body text-white/85">Die Nachricht ist bei uns angekommen. Wir melden uns so bald wie möglich.</p>
 		</div>
 	@endif
 </div>

@@ -129,7 +129,7 @@ class ContactFormTest extends TestCase
 
 		$this->post('/kontakt', $this->input())->assertRedirect(route('home').'#kontakt');
 
-		$this->get('/')->assertSee('Vielen Dank für Ihre Nachricht.');
+		$this->get('/')->assertSee('Die Nachricht ist bei uns angekommen.');
 	}
 
 	public function test_the_form_is_rate_limited(): void
